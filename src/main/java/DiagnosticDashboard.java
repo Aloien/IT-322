@@ -1,0 +1,70 @@
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JLabel;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class DiagnosticDashboard extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					DiagnosticDashboard frame = new DiagnosticDashboard();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public DiagnosticDashboard() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 450, 300);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		JLabel lblNewLabel = new JLabel("System Integration Diagnostic");
+		lblNewLabel.setBounds(140, 14, 144, 14);
+		contentPane.add(lblNewLabel);
+		
+		JTextArea textArea = new JTextArea();
+		textArea.setBounds(191, 88, 32, 22);
+		contentPane.add(textArea);
+		
+		JButton btnNewButton = new JButton("Run Diagnistic");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String javaVer = System.getProperty("java.version");
+				String osName = System.getProperty("os.name");
+				String userDir = System.getProperty("user.dir");
+
+				textArea.setText("--- PRODUCTION ENVIRONMENT REPORT ---\n");
+				textArea.append("Java Version: " + javaVer + "\n");
+				textArea.append("Operating System: " + osName + "\n");
+				textArea.append("Project Path: " + userDir + "\n");
+				textArea.append("Status: READY FOR ADVANCED ARCHITECTURE");
+			}
+		});
+		btnNewButton.setBounds(153, 184, 119, 23);
+		contentPane.add(btnNewButton);
+
+	}
+}
